@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AidatCepte Gizlilik Politikası | SEU Studios</title>
-  <meta name="description" content="SEU Studios tarafından geliştirilen AidatCepte apartman aidat takip uygulamasının gizlilik politikası: Google ile giriş, Firestore'da saklanan apartman ve daire bilgileri, isteğe bağlı Google Drive yedeği, Crashlytics, cihazda kalan fiş fotoğrafları ve veri silme.">
+  <meta name="description" content="SEU Studios tarafından geliştirilen AidatCepte apartman aidat takip uygulamasının gizlilik politikası: Google ile giriş, Firestore'da saklanan apartman ve daire bilgileri, isteğe bağlı Google Drive yedeği, Crashlytics, Google Analytics kullanım istatistikleri, cihazda kalan fiş fotoğrafları ve veri silme.">
   <meta name="theme-color" content="#0F766E">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230F766E'/%3E%3Cpath d='M9 13.5c3.6-1.4 7.2-1.2 11 1 3.8-2.2 7.4-2.4 11-1V28c-3.6-1.4-7.2-1.2-11 1-3.8-2.2-7.4-2.4-11-1z' fill='%23E6F4F1'/%3E%3Cpath d='M15.5 21.5l3 3 6-6.5' fill='none' stroke='%230F766E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -35,7 +35,7 @@
       <h1>Gizlilik Politikası</h1>
       <p class="lead">Bu politika, SEU Studios tarafından geliştirilen AidatCepte apartman aidat takip uygulamasının hangi bilgileri işlediğini, bu bilgileri nerede ve nasıl sakladığını, kimlerin görebildiğini ve verileriniz üzerinde hangi kontrollere sahip olduğunuzu açıklar.</p>
       <ul class="meta">
-        <li><strong>Son güncelleme:</strong> <time datetime="2026-12-06">6 Aralık 2026</time></li>
+        <li><strong>Son güncelleme:</strong> <time datetime="2026-12-07">7 Aralık 2026</time></li>
         <li><strong>Uygulama paketi:</strong> com.seustudios.aidatcepte</li>
       </ul>
     </div>
@@ -51,6 +51,7 @@
         <li><a href="#fis">Fiş Fotoğrafları Cihazda Kalır</a></li>
         <li><a href="#drive">İsteğe Bağlı Google Drive Yedeği</a></li>
         <li><a href="#crashlytics">Çökme Raporları (Crashlytics)</a></li>
+        <li><a href="#analytics">Kullanım İstatistikleri (Google Analytics)</a></li>
         <li><a href="#bildirim">Bildirimler ve Arka Plan Kontrolü</a></li>
         <li><a href="#reklam">Reklam Yok, Veri Satışı Yok</a></li>
         <li><a href="#silme">Saklama Süresi ve Veri Silme</a></li>
@@ -101,18 +102,19 @@
         <h3>Teknik ve cihaz verileri</h3>
         <ul>
           <li>Uygulama çöktüğünde Firebase Crashlytics'e gönderilen teknik rapor (ayrıntılar 8. bölümde).</li>
+          <li>Android uygulamasında Google Analytics ile toplanan kullanım istatistikleri: açılan ekranlar, uygulama ve cihaz bilgileri, IP adresinden çıkarılan yaklaşık konum (ülke/şehir) ve rastgele bir uygulama örneği kimliği (ayrıntılar 9. bölümde).</li>
           <li>Cihazda yerel olarak tutulan tercihler (örneğin bildirim izninin sorulup sorulmadığı, son görülen hatırlatma zamanı). Bunlar sunucuya gönderilmez.</li>
         </ul>
         <h3>Geri bildirim</h3>
         <ul>
           <li>"Geri Bildirim Gönder" / "Sorun Bildir" ile yazdığınız mesaj; uygulama sürümü, platform ve cihaz modeli gibi teknik bilgilerle birlikte, isterseniz ekran görüntüsüyle, cihazınızdaki e-posta uygulaması üzerinden <a href="mailto:madebyseu@gmail.com">madebyseu@gmail.com</a> adresine iletilir. Web Sakin Portalı'nda aynı mesaj ayrıca yalnızca SEU Studios'un okuyabildiği bir kayıt olarak saklanır.</li>
         </ul>
-        <p class="note">AidatCepte konum, rehber, mikrofon, reklam kimliği veya banka/kart bilgisi toplamaz. Ödemeler uygulama üzerinden yapılmaz; uygulama yalnızca yöneticinin kaydettiği tahsilatları tutar.</p>
+        <p class="note">AidatCepte hassas (GPS) konum, rehber, mikrofon, reklam kimliği veya banka/kart bilgisi toplamaz. Ödemeler uygulama üzerinden yapılmaz; uygulama yalnızca yöneticinin kaydettiği tahsilatları tutar.</p>
       </section>
 
       <section id="google-firebase" aria-labelledby="google-firebase-baslik">
         <h2 id="google-firebase-baslik">4. Google ile Giriş ve Firebase</h2>
-        <p>Kimlik doğrulama için <strong>Firebase Authentication</strong> ve <strong>Google ile Giriş</strong>, veri saklama için <strong>Cloud Firestore</strong> kullanılır. Bu hizmetler Google LLC tarafından sağlanır ve veriler Google'ın bulut sunucularında, aktarım sırasında ve depolamada şifrelenerek saklanır. Google bu verileri SEU Studios adına hizmeti sunmak için işler.</p>
+        <p>Kimlik doğrulama için <strong>Firebase Authentication</strong> ve <strong>Google ile Giriş</strong>, veri saklama için <strong>Cloud Firestore</strong>, çökme raporları için <strong>Firebase Crashlytics</strong>, kullanım istatistikleri için <strong>Google Analytics for Firebase</strong> kullanılır. Bu hizmetler Google LLC tarafından sağlanır ve veriler Google'ın bulut sunucularında, aktarım sırasında ve depolamada şifrelenerek saklanır. Google bu verileri SEU Studios adına hizmeti sunmak için işler.</p>
         <p>Google'ın veri işleme uygulamaları için <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Gizlilik ve Güvenlik</a> ve <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a> sayfalarına bakabilirsiniz.</p>
       </section>
 
@@ -156,8 +158,22 @@
         <p>Çökme raporlarına ad, telefon, e-posta, apartman veya ödeme bilgisi eklenmez. Crashlytics raporları Google tarafından 90 gün saklanır. Web Sakin Portalı'nda Crashlytics kullanılmaz.</p>
       </section>
 
+      <section id="analytics" aria-labelledby="analytics-baslik">
+        <h2 id="analytics-baslik">9. Kullanım İstatistikleri (Google Analytics)</h2>
+        <p>Android uygulaması, kaç kişinin uygulamayı kullandığını ve hangi ekranların ne sıklıkla açıldığını görerek uygulamayı iyileştirebilmemiz için <strong>Google Analytics for Firebase</strong> kullanır. Şu bilgiler toplanır:</p>
+        <ul>
+          <li>Açılan ekranların adları (örneğin Kasa, Daireler, Rapor) ve oturumun başlama zamanı,</li>
+          <li>Uygulama sürümü, cihaz modeli, Android sürümü ve cihaz dili,</li>
+          <li>IP adresinden çıkarılan <strong>yaklaşık konum</strong> (ülke ve şehir düzeyinde); IP adresinin kendisi saklanmaz,</li>
+          <li>Rastgele oluşturulan bir uygulama örneği kimliği,</li>
+          <li>Kullanıcı rolü: yönetici, daire sakini veya demo.</li>
+        </ul>
+        <p>Analytics'e <strong>ad, e-posta, telefon, Google hesabı veya kullanıcı kimliği (UID), apartman, daire, aidat ya da ödeme bilgisi gönderilmez</strong>. Reklam kimliği toplanmaz; reklam amaçlı depolama ve reklam kişiselleştirme kapalıdır. Google Signals ve Google ürünleriyle veri paylaşımı ayarları kullanılmaz.</p>
+        <p>Kullanım istatistikleri yalnızca toplu raporlar halinde görüntülenir ve <strong>2 ay</strong> sonra otomatik olarak silinir. Google bu verileri SEU Studios adına işler. Uygulamayı kaldırmak veya uygulama verilerini temizlemek uygulama örneği kimliğini sıfırlar. Web Sakin Portalı'nda Google Analytics kullanılmaz.</p>
+      </section>
+
       <section id="bildirim" aria-labelledby="bildirim-baslik">
-        <h2 id="bildirim-baslik">9. Bildirimler ve Arka Plan Kontrolü</h2>
+        <h2 id="bildirim-baslik">10. Bildirimler ve Arka Plan Kontrolü</h2>
         <ul>
           <li><strong>Aylık borç hatırlatması:</strong> Android'de daire sakininin borcu varsa her ayın 28'inde saat 10:00'da cihazın kendisinde oluşturulan yerel bir bildirim gösterilir.</li>
           <li><strong>Yönetici hatırlatması:</strong> Sakin uygulaması, yöneticinin yeni bir hatırlatma gönderip göndermediğini internet bağlıyken yaklaşık 15 dakikada bir kendi dairesinin kaydından kontrol eder ve yeni hatırlatmayı bildirim olarak gösterir.</li>
@@ -167,23 +183,24 @@
       </section>
 
       <section id="reklam" aria-labelledby="reklam-baslik">
-        <h2 id="reklam-baslik">10. Reklam Yok, Veri Satışı Yok</h2>
-        <p>AidatCepte <strong>reklam göstermez</strong>, reklam veya pazarlama amaçlı takip araçları kullanmaz. Verileriniz <strong>üçüncü taraflara satılmaz, kiralanmaz veya pazarlama amacıyla paylaşılmaz</strong>.</p>
+        <h2 id="reklam-baslik">11. Reklam Yok, Veri Satışı Yok</h2>
+        <p>AidatCepte <strong>reklam göstermez</strong>, reklam veya pazarlama amaçlı takip araçları kullanmaz. Google Analytics yalnızca uygulamayı iyileştirmek için kullanılır; reklam kimliği toplanmaz ve reklam kişiselleştirme kapalıdır. Verileriniz <strong>üçüncü taraflara satılmaz, kiralanmaz veya pazarlama amacıyla paylaşılmaz</strong>.</p>
         <p>Veriler yalnızca hizmeti sunan altyapı sağlayıcısıyla (Google Firebase) ve sizin açıkça başlattığınız işlemlerde (örneğin bir PDF raporunu WhatsApp ile paylaşmanız veya Drive'a yedek almanız) sizin seçtiğiniz hedefle paylaşılır.</p>
       </section>
 
       <section id="silme" aria-labelledby="silme-baslik">
-        <h2 id="silme-baslik">11. Saklama Süresi ve Veri Silme</h2>
+        <h2 id="silme-baslik">12. Saklama Süresi ve Veri Silme</h2>
         <p>Kayıtlar, hesabınız açık kaldığı sürece saklanır. Hesabınızı uygulamanın içinden istediğiniz zaman silebilirsiniz:</p>
         <ul>
           <li><strong>Yönetici:</strong> Ayarlar &gt; <em>Hesabımı ve Verilerimi Sil</em>. Apartmana ait tüm daireler, hareketler, giderler, ek gelirler, katılım istekleri, Apartman Kodu, sakin bağlantıları ve Google ile giriş hesabı kalıcı olarak silinir.</li>
           <li><strong>Daire sakini:</strong> Sağ üstteki menü &gt; <em>Hesabımı Sil</em>. Daire bağlantınız, bekleyen katılım isteğiniz ve giriş hesabınız silinir.</li>
         </ul>
+        <p>Google Analytics kullanım istatistikleri hesabınızla eşleştirilmez; bu nedenle hesap silmeyle ayrıca silinmez, 2 ay sonra otomatik olarak silinir. Crashlytics çökme raporları 90 gün sonra silinir.</p>
         <p>Adım adım anlatım, silinen ve kalan veriler ile e-posta yoluyla silme talebi için <a href="delete-account.html">Hesap ve Veri Silme</a> sayfasına bakın.</p>
       </section>
 
       <section id="guvenlik" aria-labelledby="guvenlik-baslik">
-        <h2 id="guvenlik-baslik">12. Veri Güvenliği</h2>
+        <h2 id="guvenlik-baslik">13. Veri Güvenliği</h2>
         <ul>
           <li>Uygulama ile sunucu arasındaki tüm iletişim şifreli (HTTPS/TLS) bağlantı üzerinden yapılır; veriler sunucuda şifrelenmiş olarak saklanır.</li>
           <li>Her kullanıcının neyi okuyup yazabileceği veritabanı güvenlik kurallarıyla sınırlandırılmıştır ve kurallar her değişiklikten önce otomatik testlerle doğrulanır.</li>
@@ -194,23 +211,23 @@
       </section>
 
       <section id="haklar" aria-labelledby="haklar-baslik">
-        <h2 id="haklar-baslik">13. Haklarınız</h2>
+        <h2 id="haklar-baslik">14. Haklarınız</h2>
         <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve geçerli diğer mevzuat kapsamında; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve işlemeye itiraz etme haklarına sahipsiniz.</p>
         <p>Daire bilgileriniz (ad, telefon, borç/ödeme kayıtları) apartman yöneticiniz tarafından girilir. Bu bilgilerin düzeltilmesi için önce yöneticinizle iletişime geçmenizi öneririz. Diğer talepleriniz için <a href="mailto:madebyseu@gmail.com">madebyseu@gmail.com</a> adresine yazabilirsiniz; talepler en geç 30 gün içinde yanıtlanır.</p>
       </section>
 
       <section id="cocuklar" aria-labelledby="cocuklar-baslik">
-        <h2 id="cocuklar-baslik">14. Çocukların Gizliliği</h2>
+        <h2 id="cocuklar-baslik">15. Çocukların Gizliliği</h2>
         <p>AidatCepte apartman yöneticileri ve daire sakinleri gibi yetişkin kullanıcılara yöneliktir; 13 yaşın altındaki çocuklara yönelik değildir ve bilerek çocuklardan veri toplamaz.</p>
       </section>
 
       <section id="guncellemeler" aria-labelledby="guncellemeler-baslik">
-        <h2 id="guncellemeler-baslik">15. Politika Güncellemeleri</h2>
+        <h2 id="guncellemeler-baslik">16. Politika Güncellemeleri</h2>
         <p>Bu politika uygulamadaki değişikliklere göre güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır ve sayfanın başındaki "Son güncelleme" tarihi değiştirilir. Önemli değişiklikler uygulama içinde veya mağaza sayfasında ayrıca duyurulur.</p>
       </section>
 
       <section id="iletisim" aria-labelledby="iletisim-baslik">
-        <h2 id="iletisim-baslik">16. İletişim</h2>
+        <h2 id="iletisim-baslik">17. İletişim</h2>
         <div class="contact-card">
           <span>SEU Studios</span>
           <a href="mailto:madebyseu@gmail.com">madebyseu@gmail.com</a>
@@ -224,7 +241,7 @@
       <p><strong>AidatCepte</strong> · SEU Studios</p>
       <p>İletişim: <a href="mailto:madebyseu@gmail.com">madebyseu@gmail.com</a></p>
       <p class="page-links"><a href="./">Gizlilik Politikası</a> <a href="delete-account.html">Hesap ve Veri Silme</a></p>
-      <p>Son güncelleme: <time datetime="2026-12-06">6 Aralık 2026</time></p>
+      <p>Son güncelleme: <time datetime="2026-12-07">7 Aralık 2026</time></p>
     </div>
   </footer>
 </body>
