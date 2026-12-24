@@ -121,7 +121,7 @@
           <li>Ödeme bilgisi (IBAN ve alıcı adı), yardımcı yönetici kayıtları, yöneticilik istekleri ve davet kodları,</li>
           <li>Bildirim cihaz adresleriniz ve susturma tercihiniz; web'den silseniz de Android telefonunuzdaki adres silinir,</li>
           <li>Apartman Kodu ve bu apartmana bağlı sakinlerin daire bağlantıları,</li>
-          <li>Google ile giriş (Firebase Authentication) hesabınız.</li>
+          <li>AidatCepte'ye Google ile giriş kaydınız (Google hesabınızın kendisi silinmez).</li>
         </ul>
         <h3>Daire sakini hesabı silindiğinde</h3>
         <ul>
@@ -129,14 +129,14 @@
           <li>Bekleyen katılım isteğiniz (adınız, telefonunuz ve daire numaranız) ve varsa "Ödedim" bildiriminiz,</li>
           <li>Bildirim cihaz adresleriniz ve susturma tercihiniz; web'den silseniz de Android telefonunuzdaki adres silinir,</li>
           <li>Cihazdaki hatırlatma tercihleri ve planlanmış bildirimler,</li>
-          <li>Google ile giriş (Firebase Authentication) hesabınız.</li>
+          <li>AidatCepte'ye Google ile giriş kaydınız (Google hesabınızın kendisi silinmez).</li>
         </ul>
         <h3>Rolü ne olursa olsun her hesapta</h3>
         <ul>
           <li>Uygulamadan veya portaldan gönderdiğiniz geri bildirimler ve içerik bildirimleri,</li>
           <li>Kötüye kullanımı önleyen istek sayaçları,</li>
-          <li>Telefondaki veya tarayıcıdaki önbellek ve geri yükleme öncesi güvenlik kopyası,</li>
-          <li>Google ile giriş (Firebase Authentication) hesabınız.</li>
+          <li>Telefondaki veya tarayıcıdaki kayıt kopyaları ve geri yükleme öncesi güvenlik kopyası,</li>
+          <li>AidatCepte'ye Google ile giriş kaydınız (Google hesabınızın kendisi silinmez).</li>
         </ul>
         <p class="note">Silme işlemi uygulamada tamamlandığı anda sunucudaki kayıtlar silinir; geri bildirim, sayaç ve davet kodu kayıtlarını sunucu birkaç dakika içinde kendisi temizler. Google altyapısının teknik yedeklerindeki kopyalar Google'ın kendi süreçleriyle kısa süre içinde ortadan kalkar.</p>
       </section>
@@ -145,9 +145,9 @@
         <h2 id="kalanlar-baslik"><span class="no" aria-hidden="true">5</span>Silinmeyen veya Ayrıca Silinmesi Gerekenler</h2>
         <ul>
           <li><strong>Dairenin aidat ve ödeme kayıtları ile yöneticinin daireye yazdığı ad, telefon ve not</strong> apartman defterinin parçasıdır; sakin hesabı silinince yönetimde kalır. Bu kayıtların veri sorumlusu apartman yönetimidir: silinmelerini yöneticinizden isteyebilirsiniz. Yönetici kendi hesabını sildiğinde hepsi silinir.</li>
-          <li><strong>Google Drive yedek dosyası</strong> (<code>AidatCepte_Yedek.json</code>), ana yöneticinin kendi Drive hesabındadır; yönetici değişse veya hesap silinse de kendiliğinden silinmez. SEU Studios ona erişemez; Drive'dan sizin silmeniz gerekir. Paylaştığınız veya cihazınıza kaydettiğiniz yedek dosyaları ve PDF raporlar da size aittir.</li>
+          <li><strong>Google Drive yedek dosyası</strong> (AidatCepte_Yedek), ana yöneticinin kendi Drive hesabındadır; yönetici değişse veya hesap silinse de kendiliğinden silinmez. SEU Studios ona erişemez; Drive'dan sizin silmeniz gerekir. Paylaştığınız veya cihazınıza kaydettiğiniz yedek dosyaları ve PDF raporlar da size aittir.</li>
           <li><strong>Fiş fotoğrafları</strong> telefonunuzda durur ve uygulamayı kaldırdığınızda silinir. Drive yedeği açıksa kopyaları kendi Drive'ınızdaki "AidatCepte Fişler" klasöründedir; tarihli yedek dosyalarıyla birlikte onları da Drive'dan kendiniz silebilirsiniz.</li>
-          <li><strong>Çökme raporları</strong> (Crashlytics) kimliğinizle eşleştirilmez ve Google tarafından 90 gün sonra otomatik silinir.</li>
+          <li><strong>Çökme raporları</strong> kimliğinizle eşleştirilmez ve Google tarafından 90 gün sonra otomatik silinir.</li>
           <li><strong>E-postayla gönderdiğiniz geri bildirimler</strong> destek yazışması olarak en fazla 12 ay saklanabilir; daha önce silinmesini e-postayla isteyebilirsiniz.</li>
         </ul>
       </section>

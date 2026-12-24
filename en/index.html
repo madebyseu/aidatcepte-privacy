@@ -69,7 +69,7 @@
       <ul>
         <li><span class="ledger-label">Ads and fees<small>No ads, subscriptions or in-app purchases; the advertising ID is not collected.</small></span><span class="ledger-value is-none">None</span></li>
         <li><span class="ledger-label">Selling data<small>Data is never sold or rented to third parties.</small></span><span class="ledger-value is-none">Never</span></li>
-        <li><span class="ledger-label">Building records<small>Stored in Firestore, tied to Google Sign-In; not lost when you change phones.</small></span><span class="ledger-value">In Firebase</span></li>
+        <li><span class="ledger-label">Building records<small>Linked to your Google account; not lost when you change phones.</small></span><span class="ledger-value">On Google servers</span></li>
         <li><span class="ledger-label">What residents see<small>Their own flat, announcements and the IBAN for paying dues. Cash balance, expenses and other flats are blocked for residents in the database.</small></span><span class="ledger-value">Only their own flat</span></li>
         <li><span class="ledger-label">Receipt photos<small>Kept on the phone; if Drive backup is on, copied only to the manager's own Drive. Never uploaded to a SEU Studios server.</small></span><span class="ledger-value">On device and in your Drive</span></li>
         <li><span class="ledger-label">Usage statistics and location<small>The screens you open are not tracked and your location is not collected.</small></span><span class="ledger-value is-none">None</span></li>
@@ -84,12 +84,12 @@
         <li><a href="#publisher">Data Controller and Contact</a></li>
         <li><a href="#how-it-works">How AidatCepte Works</a></li>
         <li><a href="#data-types">Data We Process, Purposes and Legal Grounds</a></li>
-        <li><a href="#google-firebase">Firebase and Transfer Abroad</a></li>
+        <li><a href="#google-firebase">Where Data Is Stored and Transfer Abroad</a></li>
         <li><a href="#access">Who Is Responsible and Who Can See What?</a></li>
         <li><a href="#receipts">Receipt Photos</a></li>
         <li><a href="#drive">Google Drive Backup</a></li>
-        <li><a href="#crashlytics">Crash Reports (Crashlytics)</a></li>
-        <li><a href="#app-check">Device Verification (App Check)</a></li>
+        <li><a href="#crashlytics">Crash Reports</a></li>
+        <li><a href="#app-check">Device Verification</a></li>
         <li><a href="#notifications">Notifications</a></li>
         <li><a href="#permissions">App Permissions</a></li>
         <li><a href="#no-ads">No Ads, No Selling of Data</a></li>
@@ -119,7 +119,7 @@
           <li><strong>Manager:</strong> signs in to the Android app with a Google account and records the building, flats, dues, collected payments, expenses and extra income.</li>
           <li><strong>Resident:</strong> sends a join request with the 6-digit Building Code shared by the manager, from the Android app or the Web Resident Portal (<a href="https://aidatcepte-app.web.app">aidatcepte-app.web.app</a>). Once the manager approves, the resident sees only their own flat's balance, payment status and history.</li>
         </ul>
-        <p>Records are stored on Google's Firebase infrastructure so they are not lost when the manager changes phones and so approved residents can see their own flat. Without an internet connection the app keeps working from the on-device cache and syncs when the connection returns.</p>
+        <p>Records are stored on Google's servers so they are not lost when the manager changes phones and so approved residents can see their own flat. Without an internet connection the app keeps working from the copy on the phone and updates the records when the connection returns.</p>
       </section>
 
       <section id="data-types" aria-labelledby="data-types-title">
@@ -129,7 +129,7 @@
           <table>
             <thead><tr><th scope="col">Data</th><th scope="col">Purpose</th><th scope="col">Legal ground (KVKK Art. 5/2)</th><th scope="col">How it is collected</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Google account: name, email, profile photo link, user ID (UID)</th><td data-label="Purpose">Signing you in and linking your account and records to you</td><td data-label="Legal ground (KVKK Art. 5/2)">Conclusion and performance of a contract (c)</td><td data-label="How it is collected">From Google when you sign in, electronically</td></tr>
+            <tr><th scope="row">Google account: name, email, profile photo link, the user number given to the account</th><td data-label="Purpose">Signing you in and linking your account and records to you</td><td data-label="Legal ground (KVKK Art. 5/2)">Conclusion and performance of a contract (c)</td><td data-label="How it is collected">From Google when you sign in, electronically</td></tr>
             <tr><th scope="row">Building information: building name, dues amounts, opening cash balance, Building Code, charged months, reminder day</th><td data-label="Purpose">Tracking dues and the cash balance</td><td data-label="Legal ground (KVKK Art. 5/2)">Conclusion and performance of a contract (c)</td><td data-label="How it is collected">Entered in the app by the manager</td></tr>
             <tr><th scope="row">Flat information: flat number, resident name, phone, custom dues, carried-over balance, manager's note</th><td data-label="Purpose">Keeping the flat's dues account and reaching the resident</td><td data-label="Legal ground (KVKK Art. 5/2)">The building management's ground: legal obligation (ç), establishing and protecting a right (e)</td><td data-label="How it is collected">Entered in the app by the manager</td></tr>
             <tr><th scope="row">Flat transactions: charges, payments, date, amount, payment method, description, name of the manager who entered the record</th><td data-label="Purpose">Dues account, receipts and reports</td><td data-label="Legal ground (KVKK Art. 5/2)">The building management's ground: legal obligation (ç), establishing and protecting a right (e)</td><td data-label="How it is collected">Entered in the app by the manager</td></tr>
@@ -139,10 +139,10 @@
             <tr><th scope="row">"I paid" notice: amount, date, method, optional note</th><td data-label="Purpose">Reporting a payment to the manager</td><td data-label="Legal ground (KVKK Art. 5/2)">Conclusion and performance of a contract (c)</td><td data-label="How it is collected">Entered by the resident in the app or the portal</td></tr>
             <tr><th scope="row">Reminder messages and announcements</th><td data-label="Purpose">So that the manager can inform residents</td><td data-label="Legal ground (KVKK Art. 5/2)">The building management's ground: legal obligation (ç), establishing and protecting a right (e)</td><td data-label="How it is collected">Entered in the app by the manager</td></tr>
             <tr><th scope="row">Co-manager details: name and email of the Google account, invite code, date added</th><td data-label="Purpose">Several managers working together</td><td data-label="Legal ground (KVKK Art. 5/2)">Conclusion and performance of a contract (c)</td><td data-label="How it is collected">When a co-manager candidate sends a request</td></tr>
-            <tr><th scope="row">Notification device address (Firebase Cloud Messaging token), platform and your mute preference</th><td data-label="Purpose">Delivering your notifications to your phone and not sending messages you muted</td><td data-label="Legal ground (KVKK Art. 5/2)">Conclusion and performance of a contract (c)</td><td data-label="How it is collected">Saved automatically by the Android app at sign-in</td></tr>
-            <tr><th scope="row">Crash report (Crashlytics): stack trace, device model, Android and app version, random installation ID</th><td data-label="Purpose">Debugging</td><td data-label="Legal ground (KVKK Art. 5/2)">Legitimate interest (f)</td><td data-label="How it is collected">Automatically when an error occurs in the Android app</td></tr>
-            <tr><th scope="row">Device verification (App Check): a short-lived token showing that the app and device are genuine</th><td data-label="Purpose">Device and service security, blocking fake requests</td><td data-label="Legal ground (KVKK Art. 5/2)">Legitimate interest (f)</td><td data-label="How it is collected">Automatically in the Android app</td></tr>
-            <tr><th scope="row">Request counters: time of the last request and number of requests per day (with UID)</th><td data-label="Purpose">Preventing abuse</td><td data-label="Legal ground (KVKK Art. 5/2)">Legitimate interest (f)</td><td data-label="How it is collected">Automatically when a request or feedback is sent</td></tr>
+            <tr><th scope="row">Your phone's notification address, device type and your mute preference</th><td data-label="Purpose">Delivering your notifications to your phone and not sending messages you muted</td><td data-label="Legal ground (KVKK Art. 5/2)">Conclusion and performance of a contract (c)</td><td data-label="How it is collected">Saved automatically by the Android app at sign-in</td></tr>
+            <tr><th scope="row">Crash report: technical record of the error, device model, Android and app version, a random installation number</th><td data-label="Purpose">Debugging</td><td data-label="Legal ground (KVKK Art. 5/2)">Legitimate interest (f)</td><td data-label="How it is collected">Automatically when an error occurs in the Android app</td></tr>
+            <tr><th scope="row">Device verification: a short-lived confirmation showing that the app and device are genuine</th><td data-label="Purpose">Device and service security, blocking fake requests</td><td data-label="Legal ground (KVKK Art. 5/2)">Legitimate interest (f)</td><td data-label="How it is collected">Automatically in the Android app</td></tr>
+            <tr><th scope="row">Request counters: time of the last request and number of requests per day (linked to your account)</th><td data-label="Purpose">Preventing abuse</td><td data-label="Legal ground (KVKK Art. 5/2)">Legitimate interest (f)</td><td data-label="How it is collected">Automatically when a request or feedback is sent</td></tr>
             <tr><th scope="row">Feedback and content reports: your message, the text you report, building name and code, app version, device model</th><td data-label="Purpose">Providing support and reviewing inappropriate content</td><td data-label="Legal ground (KVKK Art. 5/2)">Legitimate interest (f)</td><td data-label="How it is collected">When you send it, through the app or by email</td></tr>
             </tbody>
           </table>
@@ -158,13 +158,9 @@
       </section>
 
       <section id="google-firebase" aria-labelledby="google-firebase-title">
-        <h2 id="google-firebase-title"><span class="no" aria-hidden="true">4</span>Firebase and Transfer Abroad</h2>
-        <p>AidatCepte uses Google's Firebase services as its infrastructure. The provider is <strong>Google LLC</strong>, headquartered in the United States of America. Google processes this data on our behalf to provide the service.</p>
-        <ul>
-          <li><strong>Cloud Firestore</strong> (building, flat and account records): data centres in Belgium and the Netherlands.</li>
-          <li><strong>Cloud Functions</strong> (code that sends notifications and cleans up old records): Belgium.</li>
-          <li><strong>Firebase Authentication</strong> (Google Sign-In), <strong>Cloud Messaging</strong> (push notifications), <strong>Crashlytics</strong> (crash reports), <strong>App Check</strong> (device verification), <strong>Remote Config</strong> (app settings) and <strong>Hosting</strong> (Web Resident Portal): may run in Google data centres in various countries, including the USA.</li>
-        </ul>
+        <h2 id="google-firebase-title"><span class="no" aria-hidden="true">4</span>Where Data Is Stored and Transfer Abroad</h2>
+        <p>Your records are stored on the Firebase service of our infrastructure provider, <strong>Google LLC</strong> (USA). Google processes this data only to provide the service, on our behalf.</p>
+        <p>We use Google for the following: Google Sign-In, storing records, sending notifications, crash reports, device verification and publishing the Web Resident Portal.</p>
         <p class="note">Your data is therefore stored and processed <strong>outside Türkiye</strong>. The app cannot work without this infrastructure. The transfer falls under Article 9 of the KVKK, which governs transfers abroad.</p>
         <p>Data is encrypted in transit and at rest. For Google's practices, see <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Privacy and Security</a> and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
       </section>
@@ -182,14 +178,14 @@
           <li>The <strong>main manager</strong> sees and edits all records of their own building and can add up to 4 co-managers.</li>
           <li>A <strong>co-manager</strong> sends a request with an invite code and <strong>cannot see any record until the main manager approves</strong>. Once approved, they see and edit the building's records. Changing the IBAN, backing up and restoring, adding or removing managers, handing over the role and deleting the building are reserved for the main manager.</li>
           <li>An <strong>approved resident</strong> sees only their own flat and its transactions, the building's announcements and the IBAN/recipient name. They cannot see other flats, the cash balance, expenses or extra income.</li>
-          <li><strong>A signed-in person who knows the Building Code</strong> sees only the building name, dues amount, number of flats, reminder day and which flat numbers are taken. The code record contains no name, phone number, IBAN or user ID (UID).</li>
+          <li><strong>A signed-in person who knows the Building Code</strong> sees only the building name, dues amount, number of flats, reminder day and which flat numbers are taken. The code record contains no name, phone number, IBAN or user number.</li>
           <li><strong>SEU Studios</strong> views records only when needed to answer a support request, review reported content, meet a legal obligation or keep the service secure.</li>
         </ul>
       </section>
 
       <section id="receipts" aria-labelledby="receipts-title">
         <h2 id="receipts-title"><span class="no" aria-hidden="true">6</span>Receipt Photos</h2>
-        <p>When a manager attaches a receipt or invoice photo to an expense, the photo is stored <strong>only on that phone, in the app's own folder</strong>. It is not uploaded to Firebase or to a server run by SEU Studios; Firestore keeps only the photo's file name.</p>
+        <p>When a manager attaches a receipt or invoice photo to an expense, the photo is stored <strong>only on that phone, in the app's own folder</strong>. It is not uploaded to the internet or to a server run by SEU Studios; the building records keep only the photo's file name.</p>
         <p>Android's automatic phone backup is <strong>turned off</strong> for AidatCepte; photos and app data do not go into Google's phone backup.</p>
         <p>The only exception is when the main manager turns on Google Drive backup: photos are then copied to the "AidatCepte Fişler" folder in the manager's own Drive (section 7). If Drive backup is off, photos are deleted when the app is uninstalled.</p>
         <p>The camera and gallery open only when you choose to add a photo, through Android's own system picker.</p>
@@ -197,9 +193,9 @@
 
       <section id="drive" aria-labelledby="drive-title">
         <h2 id="drive-title"><span class="no" aria-hidden="true">7</span>Google Drive Backup</h2>
-        <p><strong>Only the main manager</strong> can make a Drive backup; co-managers do not have this section. From the Settings screen, the main manager can choose to save a copy of the building's records to their own Google Drive as a file named <strong>AidatCepte_Yedek.json</strong>. This is optional; permission is not requested at first sign-in, only when you decide to back up.</p>
+        <p><strong>Only the main manager</strong> can make a Drive backup; co-managers do not have this section. From the Settings screen, the main manager can choose to save a copy of the building's records to their own Google Drive as a file named <strong>AidatCepte_Yedek</strong>. This is optional; permission is not requested at first sign-in, only when you decide to back up.</p>
         <ul>
-          <li>After the first manual backup, <strong>automatic daily backup</strong> is turned on: when the app opens and the last backup is older than 24 hours, a new backup is taken quietly. Dated copies (<code>AidatCepte_Yedek_YYYY-MM-DD.json</code>) are also kept; the newest 7 are kept and older ones deleted. You can turn automatic backup off in Settings.</li>
+          <li>After the first manual backup, <strong>automatic daily backup</strong> is turned on: when the app opens and the last backup is older than 24 hours, a new backup is taken quietly. Dated copies are also kept; the newest 7 are kept and older ones deleted. You can turn automatic backup off in Settings.</li>
           <li>Expense receipt photos are uploaded on each backup to an <strong>"AidatCepte Fişler"</strong> folder in the same Drive account.</li>
           <li>The app does not ask for access to your whole Drive: AidatCepte can see and change <strong>only the backup files and receipt folder it created</strong> in your Drive. It cannot access your other files.</li>
           <li>Backups stay in your Drive account; SEU Studios cannot access them.</li>
@@ -211,26 +207,26 @@
       </section>
 
       <section id="crashlytics" aria-labelledby="crashlytics-title">
-        <h2 id="crashlytics-title"><span class="no" aria-hidden="true">8</span>Crash Reports (Crashlytics)</h2>
-        <p>The Android app uses <strong>Firebase Crashlytics</strong> so we can find and fix bugs. When the app crashes or hits an unexpected error, the following technical information is sent:</p>
+        <h2 id="crashlytics-title"><span class="no" aria-hidden="true">8</span>Crash Reports</h2>
+        <p>The Android app uses Google's crash reporting service so we can find and fix bugs. When the app crashes or hits an unexpected error, the following technical information is sent:</p>
         <ul>
           <li>The technical stack trace of the error (which line of code it occurred on),</li>
           <li>Device model, Android version, app version, memory/disk state and device orientation,</li>
-          <li>A randomly generated Crashlytics installation ID.</li>
+          <li>A randomly generated installation number.</li>
         </ul>
-        <p>Your user ID, name, and building or payment information are not added to crash reports; anything in the error text that looks like an email address, phone number, IBAN or user ID is removed before sending. Google keeps Crashlytics reports for 90 days. Crashlytics is not used on the Web Resident Portal.</p>
+        <p>Your user number, name, and building or payment information are not added to crash reports; anything in the error text that looks like an email address, phone number, IBAN or user number is removed before sending. Google keeps the reports for 90 days. Crash reports are not collected on the Web Resident Portal.</p>
       </section>
 
       <section id="app-check" aria-labelledby="app-check-title">
-        <h2 id="app-check-title"><span class="no" aria-hidden="true">9</span>Device Verification (App Check)</h2>
-        <p>The Android app uses <strong>Firebase App Check</strong> and Google's <strong>Play Integrity</strong> service to know that requests come from the genuine AidatCepte app. Google checks the integrity of the app and the device and issues a short-lived token. This is used only for security, never to track or profile you. It is not used on the Web Resident Portal.</p>
+        <h2 id="app-check-title"><span class="no" aria-hidden="true">9</span>Device Verification</h2>
+        <p>The Android app uses Google's device verification service to know that requests come from the genuine AidatCepte app. Google checks that the app and the device are genuine and issues a short-lived confirmation. This is used only for security, never to track or profile you. It is not used on the Web Resident Portal.</p>
         <p>AidatCepte has no usage statistics tool; the screens you open and where you are are not tracked.</p>
       </section>
 
       <section id="notifications" aria-labelledby="notifications-title">
         <h2 id="notifications-title"><span class="no" aria-hidden="true">10</span>Notifications</h2>
         <ul>
-          <li><strong>Push notifications:</strong> when you sign in, the Android app stores your device's notification address (Firebase Cloud Messaging token) in Firestore, linked to your account. It is used only to send notifications meant for you: for residents, a new dues or extra charge, a recorded payment, approval or rejection of an "I paid" notice, a change of IBAN, a manager reminder and a new announcement; for managers, a new join request, a new "I paid" notice, a co-manager request, a change of IBAN and a reminder that the month's dues have not been charged yet. Notifications are sent by code running on Google Cloud Functions. The device address is deleted when you sign out, leave your flat or delete your account.</li>
+          <li><strong>Push notifications:</strong> when you sign in, the Android app stores your phone's notification address, linked to your account. It is used only to send notifications meant for you: for residents, a new dues or extra charge, a recorded payment, approval or rejection of an "I paid" notice, a change of IBAN, a manager reminder and a new announcement; for managers, a new join request, a new "I paid" notice, a co-manager request, a change of IBAN and a reminder that the month's dues have not been charged yet. Notifications are sent through Google. The device address is deleted when you sign out, leave your flat or delete your account.</li>
           <li><strong>Monthly dues reminder:</strong> on Android, if a resident has an outstanding balance, a local notification created on the device itself is shown each month at 10:00 on the day chosen by the manager (the 28th by default). The manager can turn this reminder off.</li>
           <li><strong>Mute:</strong> a resident can mute the manager's reminders and announcements from the menu. This preference is stored with your account; dues and payment notifications keep arriving.</li>
           <li>You can turn notifications off at any time in Android settings.</li>
@@ -244,7 +240,7 @@
         <ul>
           <li><strong>Notifications</strong>: to show push notifications, the monthly dues reminder and reminders sent by the manager. On Android 13 and above you are asked; if you decline, the rest of the app keeps working.</li>
           <li><strong>Run at startup</strong>: to set scheduled reminders again after the phone restarts.</li>
-          <li><strong>Internet and network state:</strong> for Google Sign-In, syncing records with Firestore, push notifications, the optional Drive backup, device verification and crash reports. Added by the Firebase and Google libraries, which may also add other technical permissions for short background tasks.</li>
+          <li><strong>Internet and network state:</strong> for Google Sign-In, updating records, push notifications, the optional Drive backup, device verification and crash reports. Google's services may also use other technical permissions for short background tasks.</li>
         </ul>
         <p>The advertising ID permissions have been deliberately removed from the app. AidatCepte does not ask for location, contacts, microphone or camera permission: when adding a receipt photo, the camera and gallery open through Android's own app or picker, only when you choose.</p>
       </section>
@@ -252,7 +248,7 @@
       <section id="no-ads" aria-labelledby="no-ads-title">
         <h2 id="no-ads-title"><span class="no" aria-hidden="true">12</span>No Ads, No Selling of Data</h2>
         <p>AidatCepte <strong>shows no ads</strong> and uses no advertising or marketing trackers, and does not collect the advertising ID. The app is free. Your data is <strong>never sold, rented or shared with third parties for marketing</strong>.</p>
-        <p>Data is shared only with the infrastructure provider that runs the service (Google Firebase) and, in actions you start yourself (for example sharing a PDF report, an Excel file or an announcement over WhatsApp, or backing up to Drive), with the destination you choose.</p>
+        <p>Data is shared only with our infrastructure provider, Google, and, in actions you start yourself (for example sharing a PDF report, an Excel file or an announcement over WhatsApp, or backing up to Drive), with the destination you choose.</p>
       </section>
 
       <section id="deletion" aria-labelledby="deletion-title">
@@ -279,7 +275,7 @@
       <section id="security" aria-labelledby="security-title">
         <h2 id="security-title"><span class="no" aria-hidden="true">14</span>Data Security</h2>
         <ul>
-          <li>All communication between the app and the server uses an encrypted (HTTPS/TLS) connection; data is stored encrypted on the server.</li>
+          <li>All communication between the app and the server uses an encrypted connection; data is stored encrypted on the server.</li>
           <li>What each user can read and write is limited by database security rules, and the rules are verified with automated tests before every change.</li>
           <li>If a resident is already linked to a flat, no other account can send a request for that flat.</li>
           <li>Critical actions such as deleting an account require a two-step confirmation and, if needed, signing in with Google again.</li>
@@ -312,7 +308,7 @@
 
       <section id="hosting" aria-labelledby="hosting-title">
         <h2 id="hosting-title"><span class="no" aria-hidden="true">17</span>Hosting of This Page</h2>
-        <p>This page is hosted on GitHub Pages. GitHub may process technical data related to visiting the page (for example your IP address) under its own privacy policy. This page uses no cookies, analytics, ads or external JavaScript; its fonts are also served from this site.</p>
+        <p>This page is published using GitHub's service. GitHub may process technical data related to visiting the page (for example your IP address) under its own privacy policy. This page uses no cookies, analytics or ads.</p>
       </section>
 
       <section id="changes" aria-labelledby="changes-title">

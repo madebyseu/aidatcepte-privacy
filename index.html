@@ -69,7 +69,7 @@
       <ul>
         <li><span class="ledger-label">Reklam ve ücret<small>Reklam, abonelik ve uygulama içi satın alma yoktur; reklam kimliği toplanmaz.</small></span><span class="ledger-value is-none">Yok</span></li>
         <li><span class="ledger-label">Veri satışı<small>Veriler üçüncü taraflara satılmaz veya kiralanmaz.</small></span><span class="ledger-value is-none">Yok</span></li>
-        <li><span class="ledger-label">Apartman kayıtları<small>Google ile girişe bağlı Firestore'da; telefon değişse de kaybolmaz.</small></span><span class="ledger-value">Firebase'de</span></li>
+        <li><span class="ledger-label">Apartman kayıtları<small>Google hesabınıza bağlıdır; telefon değişse de kaybolmaz.</small></span><span class="ledger-value">Google sunucularında</span></li>
         <li><span class="ledger-label">Daire sakini ne görür?<small>Kendi dairesi, duyurular ve aidatın ödeneceği IBAN. Kasa, giderler ve diğer daireler sakinlere veritabanında kapalıdır.</small></span><span class="ledger-value">Yalnızca kendi dairesi</span></li>
         <li><span class="ledger-label">Fiş fotoğrafları<small>Telefonda durur; Drive yedeği açıksa yalnızca yöneticinin kendi Drive'ına kopyalanır. SEU Studios sunucusuna yüklenmez.</small></span><span class="ledger-value">Cihazda ve sizin Drive'ınızda</span></li>
         <li><span class="ledger-label">Kullanım istatistiği ve konum<small>Hangi ekranı açtığınız izlenmez, konumunuz toplanmaz.</small></span><span class="ledger-value is-none">Yok</span></li>
@@ -84,12 +84,12 @@
         <li><a href="#yayinci">Veri Sorumlusu ve İletişim</a></li>
         <li><a href="#nasil-calisir">AidatCepte Nasıl Çalışır?</a></li>
         <li><a href="#veri-turleri">İşlenen Veriler, Amaçlar ve Hukuki Sebepler</a></li>
-        <li><a href="#google-firebase">Firebase ve Yurt Dışına Aktarım</a></li>
+        <li><a href="#google-firebase">Verilerin Saklandığı Yer ve Yurt Dışına Aktarım</a></li>
         <li><a href="#erisim">Kim Neden Sorumlu, Kim Neyi Görür?</a></li>
         <li><a href="#fis">Fiş Fotoğrafları</a></li>
         <li><a href="#drive">Google Drive Yedeği</a></li>
-        <li><a href="#crashlytics">Çökme Raporları (Crashlytics)</a></li>
-        <li><a href="#app-check">Cihaz Doğrulama (App Check)</a></li>
+        <li><a href="#crashlytics">Çökme Raporları</a></li>
+        <li><a href="#app-check">Cihaz Doğrulama</a></li>
         <li><a href="#bildirim">Bildirimler</a></li>
         <li><a href="#izinler">Uygulama İzinleri</a></li>
         <li><a href="#reklam">Reklam Yok, Veri Satışı Yok</a></li>
@@ -118,7 +118,7 @@
           <li><strong>Yönetici:</strong> Android uygulamasında Google hesabıyla giriş yapar; apartmanı, daireleri, aidatları, tahsilatları, giderleri ve ek gelirleri kaydeder.</li>
           <li><strong>Daire sakini:</strong> Yöneticinin paylaştığı 6 haneli Apartman Kodu ile Android uygulamasından veya Web Sakin Portalı'ndan (<a href="https://aidatcepte-app.web.app">aidatcepte-app.web.app</a>) katılım isteği gönderir. Yönetici onayladıktan sonra yalnızca kendi dairesinin borç/ödeme durumunu ve hareketlerini görür.</li>
         </ul>
-        <p>Kayıtlar, yönetici telefonunu değiştirdiğinde kaybolmaması ve onaylı sakinlerin kendi dairelerini görebilmesi için Google'ın Firebase altyapısında saklanır. İnternet olmadığında uygulama cihazdaki önbellekle çalışmaya devam eder ve bağlantı gelince eşitlenir.</p>
+        <p>Kayıtlar, yönetici telefonunu değiştirdiğinde kaybolmaması ve onaylı sakinlerin kendi dairelerini görebilmesi için Google'ın sunucularında saklanır. İnternet olmadığında uygulama telefondaki kopyayla çalışmaya devam eder ve bağlantı gelince kayıtları günceller.</p>
       </section>
       <section id="veri-turleri" aria-labelledby="veri-turleri-baslik">
         <h2 id="veri-turleri-baslik"><span class="no" aria-hidden="true">3</span>İşlenen Veriler, Amaçlar ve Hukuki Sebepler</h2>
@@ -127,7 +127,7 @@
           <table>
             <thead><tr><th scope="col">Veri</th><th scope="col">Ne için</th><th scope="col">Hukuki sebep (KVKK m. 5/2)</th><th scope="col">Nasıl toplanır</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Google hesabı: ad, e-posta, profil fotoğrafı bağlantısı, kullanıcı kimliği (UID)</th><td data-label="Ne için">Giriş yapmanız, hesabınızın ve kayıtlarınızın size bağlanması</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Sözleşmenin kurulması ve ifası (c)</td><td data-label="Nasıl toplanır">Google ile girişte Google'dan, elektronik yolla</td></tr>
+            <tr><th scope="row">Google hesabı: ad, e-posta, profil fotoğrafı bağlantısı, hesaba verilen kullanıcı numarası</th><td data-label="Ne için">Giriş yapmanız, hesabınızın ve kayıtlarınızın size bağlanması</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Sözleşmenin kurulması ve ifası (c)</td><td data-label="Nasıl toplanır">Google ile girişte Google'dan, elektronik yolla</td></tr>
             <tr><th scope="row">Apartman bilgileri: apartman adı, aidat tutarları, başlangıç kasası, Apartman Kodu, yansıtılan aylar, hatırlatma günü</th><td data-label="Ne için">Aidat ve kasa takibi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Sözleşmenin kurulması ve ifası (c)</td><td data-label="Nasıl toplanır">Yönetici uygulamaya yazar</td></tr>
             <tr><th scope="row">Daire bilgileri: daire numarası, sakin adı, telefonu, özel aidat, devreden bakiye, yönetici notu</th><td data-label="Ne için">Dairenin aidat hesabının tutulması, sakine ulaşılması</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Apartman yönetiminin dayanağı: hukuki yükümlülük (ç), bir hakkın tesisi ve korunması (e)</td><td data-label="Nasıl toplanır">Yönetici uygulamaya yazar</td></tr>
             <tr><th scope="row">Daire hareketleri: borç, tahsilat, tarih, tutar, ödeme yöntemi, açıklama, kaydı giren yöneticinin adı</th><td data-label="Ne için">Aidat hesabı, makbuz ve raporlar</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Apartman yönetiminin dayanağı: hukuki yükümlülük (ç), bir hakkın tesisi ve korunması (e)</td><td data-label="Nasıl toplanır">Yönetici uygulamaya yazar</td></tr>
@@ -137,10 +137,10 @@
             <tr><th scope="row">"Ödedim" bildirimi: tutar, tarih, yöntem, isteğe bağlı not</th><td data-label="Ne için">Yapılan ödemenin yöneticiye bildirilmesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Sözleşmenin kurulması ve ifası (c)</td><td data-label="Nasıl toplanır">Sakin uygulamaya veya portala yazar</td></tr>
             <tr><th scope="row">Hatırlatma mesajları ve duyurular</th><td data-label="Ne için">Yöneticinin sakinleri bilgilendirmesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Apartman yönetiminin dayanağı: hukuki yükümlülük (ç), bir hakkın tesisi ve korunması (e)</td><td data-label="Nasıl toplanır">Yönetici uygulamaya yazar</td></tr>
             <tr><th scope="row">Yardımcı yönetici bilgileri: Google hesabındaki ad ve e-posta, davet kodu, eklenme zamanı</th><td data-label="Ne için">Birden fazla yöneticinin birlikte çalışması</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Sözleşmenin kurulması ve ifası (c)</td><td data-label="Nasıl toplanır">Yardımcı yönetici adayı istek gönderince</td></tr>
-            <tr><th scope="row">Bildirim cihaz adresi (Firebase Cloud Messaging jetonu), platform ve susturma tercihiniz</th><td data-label="Ne için">Size ait bildirimlerin telefonunuza ulaşması, susturduğunuz mesajların gönderilmemesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Sözleşmenin kurulması ve ifası (c)</td><td data-label="Nasıl toplanır">Android uygulaması girişte otomatik kaydeder</td></tr>
-            <tr><th scope="row">Çökme raporu (Crashlytics): hata dökümü, cihaz modeli, Android ve uygulama sürümü, rastgele kurulum kimliği</th><td data-label="Ne için">Hata ayıklama</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Meşru menfaat (f)</td><td data-label="Nasıl toplanır">Android uygulamasında hata oluşunca otomatik</td></tr>
-            <tr><th scope="row">Cihaz doğrulama (App Check): uygulamanın ve cihazın gerçek olduğunu gösteren kısa süreli belirteç</th><td data-label="Ne için">Cihaz ve hizmet güvenliği, sahte isteklerin engellenmesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Meşru menfaat (f)</td><td data-label="Nasıl toplanır">Android uygulamasında otomatik</td></tr>
-            <tr><th scope="row">İstek sayaçları: son istek zamanı ve günlük istek sayısı (UID ile)</th><td data-label="Ne için">Kötüye kullanımın önlenmesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Meşru menfaat (f)</td><td data-label="Nasıl toplanır">İstek veya geri bildirim gönderilince otomatik</td></tr>
+            <tr><th scope="row">Telefonunuzun bildirim adresi, cihaz türü ve susturma tercihiniz</th><td data-label="Ne için">Size ait bildirimlerin telefonunuza ulaşması, susturduğunuz mesajların gönderilmemesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Sözleşmenin kurulması ve ifası (c)</td><td data-label="Nasıl toplanır">Android uygulaması girişte otomatik kaydeder</td></tr>
+            <tr><th scope="row">Çökme raporu: hatanın teknik kaydı, cihaz modeli, Android ve uygulama sürümü, rastgele bir kurulum numarası</th><td data-label="Ne için">Hata ayıklama</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Meşru menfaat (f)</td><td data-label="Nasıl toplanır">Android uygulamasında hata oluşunca otomatik</td></tr>
+            <tr><th scope="row">Cihaz doğrulama: uygulamanın ve cihazın gerçek olduğunu gösteren kısa süreli onay</th><td data-label="Ne için">Cihaz ve hizmet güvenliği, sahte isteklerin engellenmesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Meşru menfaat (f)</td><td data-label="Nasıl toplanır">Android uygulamasında otomatik</td></tr>
+            <tr><th scope="row">İstek sayaçları: son istek zamanı ve günlük istek sayısı (hesabınıza bağlı)</th><td data-label="Ne için">Kötüye kullanımın önlenmesi</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Meşru menfaat (f)</td><td data-label="Nasıl toplanır">İstek veya geri bildirim gönderilince otomatik</td></tr>
             <tr><th scope="row">Geri bildirim ve içerik bildirimi: mesajınız, bildirdiğiniz metin, apartman adı ve kodu, uygulama sürümü, cihaz modeli</th><td data-label="Ne için">Destek vermek, uygunsuz içeriği incelemek</td><td data-label="Hukuki sebep (KVKK m. 5/2)">Meşru menfaat (f)</td><td data-label="Nasıl toplanır">Siz gönderince, uygulama veya e-posta ile</td></tr>
             </tbody>
           </table>
@@ -155,13 +155,9 @@
         <p class="note">AidatCepte konum, rehber, mikrofon, reklam kimliği, kullanım istatistiği veya banka/kart bilgisi toplamaz. Ödemeler uygulama üzerinden yapılmaz; uygulama yalnızca yöneticinin kaydettiği tahsilatları tutar.</p>
       </section>
       <section id="google-firebase" aria-labelledby="google-firebase-baslik">
-        <h2 id="google-firebase-baslik"><span class="no" aria-hidden="true">4</span>Firebase ve Yurt Dışına Aktarım</h2>
-        <p>AidatCepte, altyapı olarak Google'ın Firebase hizmetlerini kullanır. Hizmet sağlayıcı, merkezi Amerika Birleşik Devletleri'nde bulunan <strong>Google LLC</strong>'dir. Google bu verileri hizmeti sunmak için bizim adımıza işler.</p>
-        <ul>
-          <li><strong>Cloud Firestore</strong> (apartman, daire ve hesap kayıtları): Belçika ve Hollanda'daki veri merkezleri.</li>
-          <li><strong>Cloud Functions</strong> (bildirim gönderen ve eski kayıtları temizleyen kod): Belçika.</li>
-          <li><strong>Firebase Authentication</strong> (Google ile giriş), <strong>Cloud Messaging</strong> (anlık bildirim), <strong>Crashlytics</strong> (çökme raporu), <strong>App Check</strong> (cihaz doğrulama), <strong>Remote Config</strong> (uygulama ayarları) ve <strong>Hosting</strong> (Web Sakin Portalı): Google'ın ABD dahil farklı ülkelerdeki veri merkezlerinde çalışabilir.</li>
-        </ul>
+        <h2 id="google-firebase-baslik"><span class="no" aria-hidden="true">4</span>Verilerin Saklandığı Yer ve Yurt Dışına Aktarım</h2>
+        <p>Kayıtlarınız, altyapı sağlayıcımız <strong>Google LLC</strong>'nin (ABD) Firebase hizmetinde saklanır. Google bu verileri yalnızca hizmeti sunmak için, bizim adımıza işler.</p>
+        <p>Google'dan şu işler için hizmet alırız: Google ile giriş, kayıtların saklanması, bildirimlerin gönderilmesi, çökme raporları, cihaz doğrulama ve Web Sakin Portalı'nın yayımlanması.</p>
         <p class="note">Bu nedenle verileriniz <strong>Türkiye dışında</strong> saklanır ve işlenir. Uygulama bu altyapı olmadan çalışmaz. Aktarım, KVKK'nın yurt dışına aktarımı düzenleyen 9. maddesi kapsamındadır.</p>
         <p>Veriler aktarılırken ve saklanırken şifrelenir. Google'ın uygulamaları için <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Gizlilik ve Güvenlik</a> ve <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a> sayfalarına bakabilirsiniz.</p>
       </section>
@@ -178,22 +174,22 @@
           <li><strong>Ana yönetici</strong> kendi apartmanının tüm kayıtlarını görür ve düzenler. En fazla 4 yardımcı yönetici ekleyebilir.</li>
           <li><strong>Yardımcı yönetici</strong>, davet koduyla istek gönderir ve <strong>ana yönetici onaylamadan hiçbir kaydı göremez</strong>. Onaylanınca apartman kayıtlarını görür ve düzenler. IBAN'ı değiştirmek, yedek almak ve geri yüklemek, yönetici ekleyip çıkarmak, yöneticiliği devretmek ve apartmanı silmek yalnızca ana yöneticidedir.</li>
           <li><strong>Onaylı daire sakini</strong> yalnızca kendi dairesini ve o dairenin hareketlerini, apartman duyurularını ve IBAN/alıcı adını görür. Diğer daireleri, kasa bakiyesini, giderleri ve ek gelirleri göremez.</li>
-          <li><strong>Apartman Kodunu bilen ve giriş yapmış kişi</strong> yalnızca apartman adını, aidat tutarını, daire sayısını, hatırlatma gününü ve hangi daire numaralarının dolu olduğunu görür. Kod kaydında ad, telefon, IBAN veya kullanıcı kimliği (UID) bulunmaz.</li>
+          <li><strong>Apartman Kodunu bilen ve giriş yapmış kişi</strong> yalnızca apartman adını, aidat tutarını, daire sayısını, hatırlatma gününü ve hangi daire numaralarının dolu olduğunu görür. Kod kaydında ad, telefon, IBAN veya kullanıcı numarası bulunmaz.</li>
           <li><strong>SEU Studios</strong>, kayıtları yalnızca destek talebini yanıtlamak, bildirilen içeriği incelemek, yasal bir yükümlülüğü yerine getirmek veya güvenliği sağlamak gerektiğinde görüntüler.</li>
         </ul>
       </section>
       <section id="fis" aria-labelledby="fis-baslik">
         <h2 id="fis-baslik"><span class="no" aria-hidden="true">6</span>Fiş Fotoğrafları</h2>
-        <p>Yönetici bir gidere fiş veya fatura fotoğrafı eklediğinde fotoğraf <strong>yalnızca o telefonda, uygulamanın kendi klasöründe</strong> saklanır. Firebase'e veya SEU Studios'a ait bir sunucuya yüklenmez; Firestore'da yalnızca fotoğrafın dosya adı tutulur.</p>
+        <p>Yönetici bir gidere fiş veya fatura fotoğrafı eklediğinde fotoğraf <strong>yalnızca o telefonda, uygulamanın kendi klasöründe</strong> saklanır. İnternete veya SEU Studios'a ait bir sunucuya yüklenmez; apartman kayıtlarında yalnızca fotoğrafın dosya adı tutulur.</p>
         <p>Android'in otomatik telefon yedeği AidatCepte için <strong>kapalıdır</strong>; fotoğraflar ve uygulama verileri Google'ın telefon yedeğine girmez.</p>
         <p>Tek istisna, ana yöneticinin Google Drive yedeğini açmasıdır: fotoğraflar o zaman yöneticinin kendi Drive hesabındaki "AidatCepte Fişler" klasörüne kopyalanır (7. bölüm). Drive yedeği kapalıysa uygulama kaldırılınca fotoğraflar silinir.</p>
         <p>Kamera ve galeri yalnızca siz fotoğraf eklemeyi seçtiğinizde, Android'in sistem seçicisi üzerinden açılır.</p>
       </section>
       <section id="drive" aria-labelledby="drive-baslik">
         <h2 id="drive-baslik"><span class="no" aria-hidden="true">7</span>Google Drive Yedeği</h2>
-        <p>Drive yedeğini <strong>yalnızca ana yönetici</strong> alabilir; yardımcı yöneticilerde bu bölüm yoktur. Ana yönetici, Ayarlar ekranından isterse apartman kayıtlarının bir kopyasını kendi Google Drive hesabına <strong>AidatCepte_Yedek.json</strong> adlı dosya olarak kaydedebilir. Bu özellik isteğe bağlıdır; ilk girişte izin istenmez, yalnızca yedek almak istediğinizde istenir.</p>
+        <p>Drive yedeğini <strong>yalnızca ana yönetici</strong> alabilir; yardımcı yöneticilerde bu bölüm yoktur. Ana yönetici, Ayarlar ekranından isterse apartman kayıtlarının bir kopyasını kendi Google Drive hesabına <strong>AidatCepte_Yedek</strong> adlı dosya olarak kaydedebilir. Bu özellik isteğe bağlıdır; ilk girişte izin istenmez, yalnızca yedek almak istediğinizde istenir.</p>
         <ul>
-          <li>İlk elle yedekten sonra <strong>otomatik günlük yedek</strong> açılır: uygulama açıldığında son yedek 24 saatten eskiyse yeni bir yedek sessizce alınır. Ayrıca tarihli kopyalar (<code>AidatCepte_Yedek_YYYY-AA-GG.json</code>) tutulur; en yeni 7'si saklanır, eskileri silinir. Otomatik yedeği Ayarlar'dan kapatabilirsiniz.</li>
+          <li>İlk elle yedekten sonra <strong>otomatik günlük yedek</strong> açılır: uygulama açıldığında son yedek 24 saatten eskiyse yeni bir yedek sessizce alınır. Ayrıca tarihli kopyalar tutulur; en yeni 7'si saklanır, eskileri silinir. Otomatik yedeği Ayarlar'dan kapatabilirsiniz.</li>
           <li>Gider fiş fotoğrafları her yedekte aynı Drive hesabındaki <strong>"AidatCepte Fişler"</strong> klasörüne yüklenir.</li>
           <li>Uygulama Drive'ın tamamına erişim istemez: AidatCepte, Drive'ınızda <strong>yalnızca kendi oluşturduğu yedek dosyalarını ve fiş klasörünü</strong> görebilir ve değiştirebilir. Diğer dosyalarınıza erişemez.</li>
           <li>Yedekler sizin Drive hesabınızda durur; SEU Studios bu dosyalara erişemez.</li>
@@ -204,24 +200,24 @@
         <p class="warn">Yedek dosyası tüm sakinlerin bilgilerini içerir. <strong>Yönetici değiştiğinde eski ana yöneticinin Drive'ındaki yedekler ve fiş kopyaları kendiliğinden silinmez</strong>; uygulama da SEU Studios da o dosyaları silemez. Görevi bırakan yönetici bu dosyaları Drive'ından silmekle yükümlüdür; yeni yönetim bunu ondan istemelidir.</p>
       </section>
       <section id="crashlytics" aria-labelledby="crashlytics-baslik">
-        <h2 id="crashlytics-baslik"><span class="no" aria-hidden="true">8</span>Çökme Raporları (Crashlytics)</h2>
-        <p>Android uygulaması, hataları bulup düzeltebilmemiz için <strong>Firebase Crashlytics</strong> kullanır. Uygulama çöktüğünde veya beklenmeyen bir hata oluştuğunda şu teknik bilgiler gönderilir:</p>
+        <h2 id="crashlytics-baslik"><span class="no" aria-hidden="true">8</span>Çökme Raporları</h2>
+        <p>Android uygulaması, hataları bulup düzeltebilmemiz için Google'ın çökme raporu hizmetini kullanır. Uygulama çöktüğünde veya beklenmeyen bir hata oluştuğunda şu teknik bilgiler gönderilir:</p>
         <ul>
           <li>Hatanın teknik dökümü (hangi kod satırında oluştuğu),</li>
           <li>Cihaz modeli, Android sürümü, uygulama sürümü, bellek/disk durumu ve cihazın yön bilgisi,</li>
-          <li>Rastgele oluşturulan bir Crashlytics kurulum kimliği.</li>
+          <li>Rastgele oluşturulan bir kurulum numarası.</li>
         </ul>
-        <p>Çökme raporlarına kullanıcı kimliğiniz, adınız, apartman veya ödeme bilgisi eklenmez; hata metnindeki e-posta, telefon, IBAN ve kullanıcı kimliği benzeri bilgiler gönderilmeden önce temizlenir. Crashlytics raporları Google tarafından 90 gün saklanır. Web Sakin Portalı'nda Crashlytics kullanılmaz.</p>
+        <p>Çökme raporlarına kullanıcı numaranız, adınız, apartman veya ödeme bilgisi eklenmez; hata metnindeki e-posta, telefon, IBAN ve kullanıcı numarası benzeri bilgiler gönderilmeden önce temizlenir. Raporlar Google tarafından 90 gün saklanır. Web Sakin Portalı'nda çökme raporu toplanmaz.</p>
       </section>
       <section id="app-check" aria-labelledby="app-check-baslik">
-        <h2 id="app-check-baslik"><span class="no" aria-hidden="true">9</span>Cihaz Doğrulama (App Check)</h2>
-        <p>Android uygulaması, isteklerin gerçek AidatCepte uygulamasından geldiğini anlamak için <strong>Firebase App Check</strong> ve Google'ın <strong>Play Integrity</strong> hizmetini kullanır. Google, uygulamanın ve cihazın bütünlüğünü denetleyip kısa süreli bir belirteç üretir. Bu bilgi yalnızca güvenlik içindir; sizi izlemek veya profilinizi çıkarmak için kullanılmaz. Web Sakin Portalı'nda kullanılmaz.</p>
+        <h2 id="app-check-baslik"><span class="no" aria-hidden="true">9</span>Cihaz Doğrulama</h2>
+        <p>Android uygulaması, isteklerin gerçek AidatCepte uygulamasından geldiğini anlamak için Google'ın cihaz doğrulama hizmetini kullanır. Google, uygulamanın ve cihazın gerçek olup olmadığını denetleyip kısa süreli bir onay verir. Bu bilgi yalnızca güvenlik içindir; sizi izlemek veya profilinizi çıkarmak için kullanılmaz. Web Sakin Portalı'nda kullanılmaz.</p>
         <p>AidatCepte'de kullanım istatistiği aracı yoktur; hangi ekranı açtığınız veya nerede olduğunuz izlenmez.</p>
       </section>
       <section id="bildirim" aria-labelledby="bildirim-baslik">
         <h2 id="bildirim-baslik"><span class="no" aria-hidden="true">10</span>Bildirimler</h2>
         <ul>
-          <li><strong>Anlık bildirimler:</strong> Android uygulaması, giriş yaptığınızda cihazınızın bildirim adresini (Firebase Cloud Messaging jetonu) hesabınıza bağlı olarak Firestore'da saklar. Bu adres yalnızca size ait bildirimleri göndermek için kullanılır: sakine yeni aidat/ek ödeme borcu, kaydedilen tahsilat, "Ödedim" bildiriminin onayı/reddi, IBAN değişikliği, yönetici hatırlatması ve yeni duyuru; yöneticiye yeni katılım isteği, yeni "Ödedim" bildirimi, yardımcı yönetici isteği, IBAN değişikliği ve ayın aidatının yansıtılmadığı hatırlatması. Bildirimleri Google Cloud Functions üzerinde çalışan kod gönderir. Çıkış yaptığınızda, daireden ayrıldığınızda veya hesabınızı sildiğinizde cihaz adresi silinir.</li>
+          <li><strong>Anlık bildirimler:</strong> Android uygulaması, giriş yaptığınızda telefonunuzun bildirim adresini hesabınıza bağlı olarak saklar. Bu adres yalnızca size ait bildirimleri göndermek için kullanılır: sakine yeni aidat/ek ödeme borcu, kaydedilen tahsilat, "Ödedim" bildiriminin onayı/reddi, IBAN değişikliği, yönetici hatırlatması ve yeni duyuru; yöneticiye yeni katılım isteği, yeni "Ödedim" bildirimi, yardımcı yönetici isteği, IBAN değişikliği ve ayın aidatının yansıtılmadığı hatırlatması. Bildirimler Google üzerinden gönderilir. Çıkış yaptığınızda, daireden ayrıldığınızda veya hesabınızı sildiğinizde cihaz adresi silinir.</li>
           <li><strong>Aylık borç hatırlatması:</strong> Android'de daire sakininin borcu varsa her ay yöneticinin seçtiği günde (varsayılan 28'i) saat 10:00'da cihazın kendisinde oluşturulan yerel bir bildirim gösterilir. Yönetici bu hatırlatmayı kapatabilir.</li>
           <li><strong>Susturma:</strong> Sakin, menüden yöneticinin hatırlatma ve duyurularını susturabilir. Bu tercih hesabınıza bağlı saklanır; aidat ve ödeme bildirimleri gelmeye devam eder.</li>
           <li>Bildirim iznini Android ayarlarından istediğiniz zaman kapatabilirsiniz.</li>
@@ -234,14 +230,14 @@
         <ul>
           <li><strong>Bildirimler</strong>: Anlık bildirimleri, aylık borç hatırlatmasını ve yöneticinin gönderdiği hatırlatmayı göstermek için. Android 13 ve üzerinde izin sorulur; reddederseniz uygulamanın diğer özellikleri çalışmaya devam eder.</li>
           <li><strong>Açılışta başlatma</strong>: Telefon yeniden başladıktan sonra planlanmış hatırlatmaların yeniden kurulması için.</li>
-          <li><strong>İnternet ve ağ durumu:</strong> Google ile giriş, kayıtların Firestore ile eşitlenmesi, anlık bildirimler, isteğe bağlı Drive yedeği, cihaz doğrulama ve çökme raporları için. Firebase ve Google kitaplıkları tarafından eklenir; bu kitaplıklar kısa arka plan işleri için başka teknik izinler de ekleyebilir.</li>
+          <li><strong>İnternet ve ağ durumu:</strong> Google ile giriş, kayıtların güncellenmesi, anlık bildirimler, isteğe bağlı Drive yedeği, cihaz doğrulama ve çökme raporları için. Google'ın hizmetleri kısa arka plan işleri için başka teknik izinler de kullanabilir.</li>
         </ul>
         <p>Reklam kimliği izinleri uygulamadan bilinçli olarak kaldırılmıştır. AidatCepte konum, rehber, mikrofon veya kamera izni istemez: fiş fotoğrafı eklerken kamera ve galeri, yalnızca siz seçtiğinizde Android'in kendi uygulaması veya seçicisi üzerinden açılır.</p>
       </section>
       <section id="reklam" aria-labelledby="reklam-baslik">
         <h2 id="reklam-baslik"><span class="no" aria-hidden="true">12</span>Reklam Yok, Veri Satışı Yok</h2>
         <p>AidatCepte <strong>reklam göstermez</strong>, reklam veya pazarlama amaçlı takip araçları kullanmaz ve reklam kimliği toplamaz. Uygulama ücretsizdir. Verileriniz <strong>üçüncü taraflara satılmaz, kiralanmaz veya pazarlama amacıyla paylaşılmaz</strong>.</p>
-        <p>Veriler yalnızca hizmeti sunan altyapı sağlayıcısıyla (Google Firebase) ve sizin açıkça başlattığınız işlemlerde (örneğin bir PDF raporunu, Excel dosyasını veya duyuruyu WhatsApp ile paylaşmanız ya da Drive'a yedek almanız) sizin seçtiğiniz hedefle paylaşılır.</p>
+        <p>Veriler yalnızca hizmeti sunan altyapı sağlayıcımız Google ile ve sizin açıkça başlattığınız işlemlerde (örneğin bir PDF raporunu, Excel dosyasını veya duyuruyu WhatsApp ile paylaşmanız ya da Drive'a yedek almanız) sizin seçtiğiniz hedefle paylaşılır.</p>
       </section>
       <section id="silme" aria-labelledby="silme-baslik">
         <h2 id="silme-baslik"><span class="no" aria-hidden="true">13</span>Saklama Süresi ve Veri Silme</h2>
@@ -266,7 +262,7 @@
       <section id="guvenlik" aria-labelledby="guvenlik-baslik">
         <h2 id="guvenlik-baslik"><span class="no" aria-hidden="true">14</span>Veri Güvenliği</h2>
         <ul>
-          <li>Uygulama ile sunucu arasındaki tüm iletişim şifreli (HTTPS/TLS) bağlantı üzerinden yapılır; veriler sunucuda şifrelenmiş olarak saklanır.</li>
+          <li>Uygulama ile sunucu arasındaki tüm iletişim şifreli bağlantı üzerinden yapılır; veriler sunucuda şifrelenmiş olarak saklanır.</li>
           <li>Her kullanıcının neyi okuyup yazabileceği veritabanı güvenlik kurallarıyla sınırlandırılmıştır ve kurallar her değişiklikten önce otomatik testlerle doğrulanır.</li>
           <li>Bir daireye zaten bağlı bir sakin varsa başka bir hesap o daire için istek gönderemez.</li>
           <li>Hesap silme gibi kritik işlemler iki aşamalı onay ve gerekirse Google ile yeniden doğrulama ister.</li>
@@ -296,7 +292,7 @@
       </section>
       <section id="barindirma" aria-labelledby="barindirma-baslik">
         <h2 id="barindirma-baslik"><span class="no" aria-hidden="true">17</span>Bu Sayfanın Barındırılması</h2>
-        <p>Bu sayfa GitHub Pages üzerinde barındırılır. GitHub, sayfaya erişimle ilgili teknik verileri (örneğin IP adresi) kendi gizlilik politikası kapsamında işleyebilir. Bu sayfada çerez, analitik, reklam veya harici JavaScript kullanılmaz; yazı tipleri de bu siteden yüklenir.</p>
+        <p>Bu sayfa GitHub'ın hizmetiyle yayımlanır. GitHub, sayfaya erişimle ilgili teknik verileri (örneğin IP adresi) kendi gizlilik politikası kapsamında işleyebilir. Bu sayfada çerez, analitik, veya reklam kullanılmaz.</p>
       </section>
       <section id="guncellemeler" aria-labelledby="guncellemeler-baslik">
         <h2 id="guncellemeler-baslik"><span class="no" aria-hidden="true">18</span>Politika Güncellemeleri</h2>
