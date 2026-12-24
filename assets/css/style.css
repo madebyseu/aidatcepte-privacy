@@ -322,6 +322,10 @@ h1 {
   font-size: 1.1875rem;
 }
 
+.lead a {
+  color: #ffffff;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -581,6 +585,44 @@ h1 {
   color: var(--ink);
 }
 
+/* Veri tablosu: geniş ekranda tablo, telefonda her satır bir kart */
+.table-wrap {
+  margin: 0 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  overflow: hidden;
+}
+
+.policy table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+
+.policy th,
+.policy td {
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.policy thead th {
+  border-top: 0;
+  background: var(--z50);
+  color: var(--z800);
+  font-weight: 800;
+}
+
+.policy tbody th {
+  width: 26%;
+  color: var(--ink);
+  font-weight: 700;
+}
+
 /* Adım adım listeler */
 .steps {
   counter-reset: adim;
@@ -734,6 +776,44 @@ h1 {
 
   .header-contact {
     display: none;
+  }
+
+  .policy table,
+  .policy tbody,
+  .policy tr,
+  .policy tbody th,
+  .policy td {
+    display: block;
+    width: auto;
+  }
+
+  .policy thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .policy tr + tr {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .policy tbody th {
+    border-top: 0;
+    padding-bottom: 0.2rem;
+    font-size: 1rem;
+  }
+
+  .policy td {
+    border-top: 0;
+    padding: 0.2rem 0.8rem 0.45rem;
+  }
+
+  .policy td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--ink);
   }
 }
 
